@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOE-AI - Doação</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f6fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .modal-content {
+      background: #fff;
+      border-radius: 12px;
+      padding: 25px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h2 { margin-bottom: 10px; color: #2c3e50; }
+    img {
+      width: 100%; max-height: 250px; object-fit: cover;
+      border-radius: 10px; margin-bottom: 15px;
+    }
+    p { color: #555; font-size: 1rem; line-height: 1.5; margin-bottom: 10px; }
+    small { display: block; margin-bottom: 15px; color: #888; }
+
+    .valor-btns {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .btn-selecionar {
+      background: #ecf0f1;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .btn-selecionar:hover {
+      background: #bdc3c7;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+
+    .btn-doar {
+      background: #1abc9c;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-doar:hover {
+      background: #16a085;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="modal-content">
+    <h2 id="modal-titulo">Projeto de Doação</h2>
+    <img id="modal-imagem" src="" alt="Imagem do projeto">
+    <p id="modal-descricao">Descrição do projeto.</p>
+    <small id="modal-meta">Meta: R$0 de R$0</small>
+
+    <!-- Atalhos de valores -->
+    <div class="valor-btns">
+      <button class="btn-selecionar" data-valor="10">R$ 10</button>
+      <button class="btn-selecionar" data-valor="20">R$ 20</button>
+      <button class="btn-selecionar" data-valor="50">R$ 50</button>
+      <button class="btn-selecionar" data-valor="100">R$ 100</button>
+    </div>
+
+    <input type="number" id="valor-personalizado" placeholder="Ou insira outro valor">
+
+    <h3 style="margin-bottom:10px;">Método de Pagamento</h3>
+    <p style="font-weight:bold;">Pagamento via PIX</p>
+
+    <button class="btn-doar" id="btn-doar">Gerar QR Code</button>
+  </div>
+
+  <script>
+    // Função para pegar ID do projeto via URL
+    function getQueryParam(param) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(param);
+    }
+
+    const projetoId = getQueryParam('id');
+    let valorSelecionado = 0;
+
+    // Buscar dados do projeto
+    fetch('projetos.json')
+      .then(res => res.json())
+      .then(projetos => {
+        const projeto = projetos.find(p => p.id == projetoId);
+        if (projeto) {
+          document.getElementById('modal-titulo').textContent = projeto.titulo;
+          document.getElementById('modal-imagem').src = projeto.imagem;
+          document.getElementById('modal-descricao').textContent = projeto.descricao;
+          document.getElementById('modal-meta').textContent =
+            `Meta: R$${projeto.arrecadado.toLocaleString()} de R$${projeto.meta.toLocaleString()}`;
+        }
+      });
+
+    // Selecionar valor rápido
+    document.querySelectorAll('.btn-selecionar').forEach(btn => {
+      btn.addEventListener('click', () => {
+        valorSelecionado = parseFloat(btn.dataset.valor);
+        document.getElementById('valor-personalizado').value = '';
+        document.querySelectorAll('.btn-selecionar').forEach(b => b.style.background = '#ecf0f1');
+        btn.style.background = '#1abc9c';
+        btn.style.color = 'white';
+      });
+    });
+
+    // Função de redirecionamento
+    document.getElementById('btn-doar').onclick = () => {
+      const valorInput = parseFloat(document.getElementById('valor-personalizado').value);
+      const valor = valorSelecionado || valorInput;
+
+      if (!valor || valor <= 0) {
+        alert('Por favor, selecione ou insira um valor válido.');
+        return;
+      }
+
+      // Redireciona para a página de QR Code
+      window.location.href = `qrcode.html?valor=${valor}&id=${projetoId}`;
+    };
+  </script>
+
+</body>
+</html>
