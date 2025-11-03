@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOE-AI - Página da ONG</title>
+
+  <style>
+    /* RESET */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background-color: #f5f6fa; }
+
+    /* ==========================
+       CABEÇALHO (MENU)
+    =========================== */
+    header {
+      background-color: #2c3e50;
+      color: white;
+      padding: 15px 30px;
+    }
+    .navbar { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; }
+    .logo a { text-decoration: none; color: white; }
+    .logo a:hover { color: #1abc9c; }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a {
+      text-decoration: none; color: white; font-weight: 500; transition: color 0.3s;
+    }
+    .nav-links a:hover { color: #1abc9c; }
+    .btn-login, .btn-signup {
+      padding: 8px 15px; border-radius: 5px; border: none;
+      cursor: pointer; font-weight: bold; transition: background 0.3s;
+    }
+    .btn-login { background: transparent; border: 2px solid white; color: white; }
+    .btn-login:hover { background: white; color: #2c3e50; }
+    .btn-signup { background: #1abc9c; border: 2px solid #1abc9c; color: white; }
+    .btn-signup:hover { background: #16a085; border-color: #16a085; }
+
+    /* HERO DA ONG */
+    .ong-hero {
+      position: relative;
+      height: 250px;
+      background: #34495e center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      color: white; text-align: center;
+    }
+    .ong-hero h1 { font-size: 2rem; z-index: 2; }
+    .ong-hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.4);
+    }
+    .ong-logo-hero {
+      position: absolute;
+      bottom: -40px;
+      left: 370px;
+      width: 80px; height: 80px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #1abc9c;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ong-logo-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* CONTEÚDO EM DUAS COLUNAS */
+    .ong-conteudo {
+      display: flex;
+      gap: 30px;
+      padding: 60px 40px 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* Coluna esquerda - texto */
+    .col-esquerda {
+      flex: 2;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .col-esquerda h2 { margin-bottom: 15px; color: #2c3e50; }
+
+    /* Coluna direita */
+    .col-direita {
+      flex: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Estatísticas principais */
+    .ong-stats {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .ong-stats h2 { margin-bottom: 15px; }
+    .ong-stats ul { list-style: none; padding: 0; }
+    .ong-stats li { margin: 8px 0; font-size: 0.95rem; }
+
+    /* Projetos */
+    .projetos { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .projetos h2 { margin-bottom: 15px; }
+    .projeto-card {
+      background: #ecf0f1;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .projeto-card:hover { transform: translateY(-5px); }
+    .projeto-card img {
+      width: 100%; height: 120px; object-fit: cover;
+    }
+    .projeto-info { padding: 10px; }
+    .projeto-info h3 { margin: 0 0 8px; font-size: 1rem; color: #2c3e50; }
+    .projeto-info p { font-size: 0.9rem; margin: 5px 0; color: #555; }
+    .progress-container {
+      background: #dfe6e9;
+      border-radius: 10px;
+      height: 10px;
+      margin: 8px 0;
+      overflow: hidden;
+    }
+    .progress-bar {
+      background: #1abc9c;
+      height: 100%;
+      border-radius: 10px;
+    }
+
+    /* MODAL DE PROJETOS */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 700px;
+      width: 90%;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-content h2 { margin-bottom: 10px; color: #2c3e50; }
+    .modal-content img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    .modal-content p {
+      margin-bottom: 15px;
+      color: #444;
+      line-height: 1.5;
+      font-size: 1rem;
+    }
+    .modal-content small { display: block; margin-bottom: 10px; color: #888; }
+    .close {
+      position: absolute;
+      top: 10px; right: 15px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .btn-doar {
+      background: #1abc9c;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      display: block;
+      margin: 20px auto 0;
+    }
+    .btn-doar:hover { background: #16a085; }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================
+       CABEÇALHO
+  =========================== -->
+  <header>
+    <nav class="navbar">
+      <div class="logo"><a href="menu.html">DOE-AI</a></div>
+      <div class="nav-links">
+        <a href="ongs.html">ONGs</a>
+        <a href="projetos.html">Projetos</a>
+        <a href="ajudar.html">Como Ajudar</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="contato.html">Contato</a>
+        <button class="btn-login">Login</button>
+        <button class="btn-signup">Cadastrar</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="ong-hero" id="ong-banner">
+    <h1 id="ong-nome">Nome da ONG</h1>
+    <div class="ong-logo-hero" id="ong-logo">
+      <img src="" alt="Logo da ONG">
+    </div>
+  </section>
+
+  <!-- CONTEÚDO EM DUAS COLUNAS -->
+  <section class="ong-conteudo">
+    <!-- Coluna esquerda - Texto -->
+    <div class="col-esquerda">
+      <h2>Sobre a ONG</h2>
+      <p id="ong-descricao">Descrição detalhada da ONG.</p>
+    </div>
+
+    <!-- Coluna direita - Estatísticas + Projetos -->
+    <div class="col-direita">
+      <!-- Estatísticas -->
+      <div class="ong-stats">
+        <h2>Informações Principais</h2>
+        <ul>
+          <li><strong>Total arrecadado:</strong> R$<span id="ong-arrecadado">0</span></li>
+          <li><strong>Atuando desde:</strong> <span id="ong-atuando">-</span></li>
+          <li><strong>Projetos ativos:</strong> <span id="ong-projetos">0</span></li>
+          <li><strong>Voluntários:</strong> <span id="ong-voluntarios">0</span></li>
+        </ul>
+      </div>
+
+      <!-- Projetos -->
+      <div class="projetos">
+        <h2>Projetos</h2>
+        <div id="projetos-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div id="projeto-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="modal-close">&times;</span>
+      <h2 id="modal-titulo">Título do Projeto</h2>
+      <img id="modal-imagem" src="" alt="">
+      <p id="modal-descricao">Descrição do projeto.</p>
+      <p><strong>Categoria:</strong> <span id="modal-categoria"></span></p>
+      <p><strong>Local:</strong> <span id="modal-local"></span></p>
+      <p><strong>Data de início:</strong> <span id="modal-data"></span></p>
+      <div class="progress-container">
+        <div class="progress-bar" id="modal-progress"></div>
+      </div>
+      <small id="modal-meta"></small>
+      <button class="btn-doar" id="btn-doar">Doar Agora</button>
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <p>© 2025 DOE-AI - Todos os direitos reservados.</p>
+    <div>
+      <a href="#">Termos de Uso</a> | 
+      <a href="#">Política de Privacidade</a> | 
+      <a href="#">Contato</a>
+    </div>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    function getQueryParam(param) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(param);
+    }
+
+    const ongId = getQueryParam("id");
+
+    // Carregar dados da ONG
+    fetch("ongs.json")
+      .then(res => res.json())
+      .then(ongs => {
+        const ong = ongs.find(o => o.id == ongId);
+        if (ong) {
+          document.getElementById("ong-nome").textContent = ong.nome;
+          document.getElementById("ong-descricao").textContent = ong.descricao || "Descrição não disponível.";
+          document.getElementById("ong-arrecadado").textContent = ong.totalArrecadado?.toLocaleString() || "0";
+          document.getElementById("ong-atuando").textContent = ong.atuandoDesde || "-";
+          document.getElementById("ong-voluntarios").textContent = ong.voluntarios || "0";
+
+          // Atualiza logo e banner
+          if (ong.logo) {
+            document.querySelector("#ong-logo img").src = ong.logo;
+            document.querySelector("#ong-logo img").alt = "Logo de " + ong.nome;
+          } else {
+            document.querySelector("#ong-logo img").src = "https://via.placeholder.com/80?text=LOGO";
+          }
+          document.getElementById("ong-banner").style.backgroundImage = `url('${ong.banner}')`;
+        }
+      });
+
+    // Carregar projetos da ONG
+    fetch("projetos.json")
+      .then(res => res.json())
+      .then(projetos => {
+        const container = document.getElementById("projetos-list");
+        const relacionados = projetos.filter(p => p.ongId == ongId);
+
+        document.getElementById("ong-projetos").textContent = relacionados.length;
+
+        relacionados.forEach(proj => {
+          const porcentagem = (proj.arrecadado / proj.meta) * 100;
+          const card = document.createElement("div");
+          card.className = "projeto-card";
+          card.innerHTML = `
+            <img src="${proj.imagem}" alt="${proj.titulo}">
+            <div class="projeto-info">
+              <h3>${proj.titulo}</h3>
+              <div class="progress-container">
+                <div class="progress-bar" style="width: ${porcentagem}%;"></div>
+              </div>
+              <small>R$${proj.arrecadado.toLocaleString()} de R$${proj.meta.toLocaleString()}</small>
+            </div>
+          `;
+          card.addEventListener("click", () => abrirModalProjeto(proj));
+          container.appendChild(card);
+        });
+      });
+
+    // Modal
+    function abrirModalProjeto(projeto) {
+      document.getElementById("modal-titulo").textContent = projeto.titulo;
+      document.getElementById("modal-imagem").src = projeto.imagem;
+      document.getElementById("modal-descricao").textContent = projeto.descricao || "Sem descrição detalhada.";
+      document.getElementById("modal-categoria").textContent = projeto.categoria || "-";
+      document.getElementById("modal-local").textContent = projeto.local || "-";
+      document.getElementById("modal-data").textContent = projeto.dataInicio || "-";
+
+      const porcentagem = (projeto.arrecadado / projeto.meta) * 100;
+      document.getElementById("modal-progress").style.width = porcentagem + "%";
+      document.getElementById("modal-meta").textContent =
+        `R$${projeto.arrecadado.toLocaleString()} de R$${projeto.meta.toLocaleString()}`;
+
+      document.getElementById("projeto-modal").style.display = "flex";
+
+      // Fechar o Modal de Projeto e abrir a página de doação
+      document.getElementById("btn-doar").onclick = () => {
+        window.location.href = 'doacao.html?id=' + projeto.id; // Redireciona para a página de doação
+      };
+    }
+
+    document.getElementById("modal-close").onclick = () => {
+      document.getElementById("projeto-modal").style.display = "none";
+    };
+
+    window.onclick = (event) => {
+      if (event.target.id === "projeto-modal") {
+        document.getElementById("projeto-modal").style.display = "none";
+      }
+    };
+  </script>
+</body>
+</html>

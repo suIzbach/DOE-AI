@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOE-AI - Marketplace de ONGs</title>
+  
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <style>
+    /* ==========================
+       RESET BÁSICO
+    =========================== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background-color: #f5f6fa; }
+
+    /* ==========================
+       CABEÇALHO (MENU)
+    =========================== */
+    header {
+      background-color: #2c3e50;
+      color: white;
+      padding: 15px 30px;
+    }
+    .navbar { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; }
+    .logo a { text-decoration: none; color: white; }
+    .logo a:hover { color: #1abc9c; }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a {
+      text-decoration: none; color: white; font-weight: 500; transition: color 0.3s;
+    }
+    .nav-links a:hover { color: #1abc9c; }
+    .btn-login, .btn-signup {
+      padding: 8px 15px; border-radius: 5px; border: none;
+      cursor: pointer; font-weight: bold; transition: background 0.3s;
+    }
+    .btn-login { background: transparent; border: 2px solid white; color: white; }
+    .btn-login:hover { background: white; color: #2c3e50; }
+    .btn-signup { background: #1abc9c; border: 2px solid #1abc9c; color: white; }
+    .btn-signup:hover { background: #16a085; border-color: #16a085; }
+
+    /* ==========================
+       CARROSSEL DE BANNERS (HERO)
+    =========================== */
+    .swiper.hero { width: 100%; height: 70vh; }
+    .swiper.hero .swiper-slide {
+      position: relative; background-size: cover; background-position: center;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .swiper.hero .swiper-slide::after {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+    }
+    .slide-content {
+      position: relative; color: white; text-align: center; z-index: 2;
+    }
+    .slide-content h2 { font-size: 2.5rem; margin-bottom: 15px; }
+    .slide-content p { font-size: 1.2rem; margin-bottom: 20px; }
+    .slide-content button {
+      padding: 10px 20px; font-size: 1rem; border: none; border-radius: 5px;
+      background: #1abc9c; color: white; cursor: pointer; transition: 0.3s;
+    }
+    .slide-content button:hover { background: #16a085; }
+
+    /* ==========================
+       ONGS E PROJETOS POPULARES
+    =========================== */
+    section { padding: 40px; }
+
+    .ongsSwiper,
+    .projetosSwiper {
+      position: relative;
+      width: 100%;
+      padding: 0 50px 50px; /* espaço para as setas */
+      box-sizing: border-box;
+    }
+
+    .ong-card, .projeto-card {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      width: 280px;
+      transition: transform 0.3s;
+    }
+    .ong-card:hover, .projeto-card:hover { transform: translateY(-5px); }
+
+    /* Banner ONG */
+    .ong-banner {
+      height: 100px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .ong-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px;
+      background: #ecf0f1;
+    }
+    .ong-logo img {
+      width: 60px; height: 60px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .ong-text h3 { margin: 0; font-size: 1.2rem; color: #2c3e50; }
+    .ong-text p { margin: 5px 0 0; font-size: 0.85rem; color: #555; }
+
+    /* Projeto */
+    .projeto-banner img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+    }
+    .projeto-info { padding: 15px; background: #ecf0f1; }
+    .projeto-info h3 { margin: 0; font-size: 1.1rem; color: #2c3e50; }
+    .projeto-info p { margin: 5px 0; font-size: 0.9rem; color: #555; }
+    .progress-container {
+      background: #dfe6e9;
+      border-radius: 10px;
+      height: 10px;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+    .progress-bar {
+      background: #1abc9c;
+      height: 100%;
+      border-radius: 10px;
+    }
+
+    /* Ajustar largura fixa */
+    .ongsSwiper .swiper-slide,
+    .projetosSwiper .swiper-slide {
+      width: 280px !important;
+    }
+
+    /* Setas */
+    .ongsSwiper .swiper-button-next,
+    .ongsSwiper .swiper-button-prev,
+    .projetosSwiper .swiper-button-next,
+    .projetosSwiper .swiper-button-prev {
+      color: #2c3e50;
+      top: 45%;
+      transform: translateY(-50%);
+    }
+    .ongsSwiper .swiper-button-prev,
+    .projetosSwiper .swiper-button-prev { left: 10px; }
+    .ongsSwiper .swiper-button-next,
+    .projetosSwiper .swiper-button-next { right: 10px; }
+
+    /* ==========================
+       MODAL PROJETO
+    =========================== */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 600px;
+      width: 90%;
+      position: relative;
+    }
+    .modal-content h2 { margin-bottom: 10px; color: #2c3e50; }
+    .modal-content img {
+      width: 100%; border-radius: 8px; margin-bottom: 15px; max-height: 250px; object-fit: cover;
+    }
+    .modal-content p { margin-bottom: 15px; color: #555; font-size: 1rem; line-height: 1.5; }
+    .modal-content small { display: block; margin-bottom: 10px; color: #888; }
+    .close {
+      position: absolute;
+      top: 10px; right: 15px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .btn-doar {
+      background: #1abc9c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      display: block;
+      margin: 15px auto 0;
+    }
+    .btn-doar:hover { background: #16a085; }
+
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+    footer a {
+      color: #1abc9c;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+    footer a:hover { text-decoration: underline; }
+
+/* ==========================
+   IMPACTO
+=========================== */
+.impacto {
+  text-align: center;
+  padding: 50px 20px;
+  background: #ecf0f1;
+  margin: 40px 0;
+  border-radius: 10px;
+}
+.impacto h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #2c3e50;
+}
+.impacto-metricas {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.metrica h3 {
+  font-size: 2rem;
+  color: #1abc9c;
+  margin-bottom: 5px;
+}
+.metrica p {
+  font-size: 1rem;
+  color: #555;
+}
+
+/* ==========================
+   DEPOIMENTOS
+=========================== */
+.depoimentos {
+  text-align: center;
+  padding: 50px 20px;
+}
+.depoimentos h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #2c3e50;
+}
+.depoimentos-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.depoimento {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  width: 300px;
+  text-align: left;
+}
+.depoimento p {
+  font-style: italic;
+  margin-bottom: 15px;
+  color: #555;
+}
+.depoimento span {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+
+
+
+  </style>
+</head>
+<body>
+
+  <!-- ==========================
+       CABEÇALHO
+  =========================== -->
+  <header>
+    <nav class="navbar">
+      <div class="logo"><a href="menu.html">DOE-AI</a></div>
+      <div class="nav-links">
+        <a href="ongs.html">ONGs</a>
+        <a href="projetos.html">Projetos</a>
+        <a href="ajudar.html">Como Ajudar</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="contato.html">Contato</a>
+        <button class="btn-login">Login</button>
+        <button class="btn-signup">Cadastrar</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div class="swiper hero">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide" style="background-image: url('https://source.unsplash.com/1600x900/?volunteer');">
+        <div class="slide-content">
+          <h2>Conecte-se a quem faz a diferença</h2>
+          <p>Encontre ONGs e projetos sociais que transformam o mundo.</p>
+          <button>Explorar ONGs</button>
+        </div>
+      </div>
+      <div class="swiper-slide" style="background-image: url('https://source.unsplash.com/1600x900/?charity');">
+        <div class="slide-content">
+          <h2>Descubra projetos inspiradores</h2>
+          <p>Apoie causas e ajude comunidades.</p>
+          <button>Conheça Projetos</button>
+        </div>
+      </div>
+      <div class="swiper-slide" style="background-image: url('https://source.unsplash.com/1600x900/?community');">
+        <div class="slide-content">
+          <h2>Faça parte da mudança</h2>
+          <p>Cadastre sua ONG e mostre seu impacto.</p>
+          <button>Cadastrar ONG</button>
+        </div>
+      </div>
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+  </div>
+
+  <!-- ==========================
+       ONGS POPULARES
+  =========================== -->
+  <section>
+    <h2 style="margin-bottom:20px;">ONGs Populares</h2>
+    <div class="swiper ongsSwiper">
+      <div class="swiper-wrapper" id="ong-list"></div>
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+    </div>
+  </section>
+
+  <!-- ==========================
+       IMPACTO
+  =========================== -->
+  <section class="impacto">
+    <h2>Nosso Impacto</h2>
+    <div class="impacto-metricas">
+      <div class="metrica">
+        <h3>120+</h3>
+        <p>ONGs cadastradas</p>
+      </div>
+      <div class="metrica">
+        <h3>300+</h3>
+        <p>Projetos apoiados</p>
+      </div>
+      <div class="metrica">
+        <h3>R$ 1.200.000</h3>
+        <p>Arrecadados até agora</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================
+       PROJETOS POPULARES
+  =========================== -->
+  <section>
+    <h2 style="margin-bottom:20px;">Projetos Populares</h2>
+    <div class="swiper projetosSwiper">
+      <div class="swiper-wrapper" id="projetos-list"></div>
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+    </div>
+  </section>
+
+  <!-- ==========================
+       DEPOIMENTOS
+  =========================== -->
+  <section class="depoimentos">
+    <h2>O que dizem sobre nós</h2>
+    <div class="depoimentos-container">
+      <div class="depoimento">
+        <p>“O DOE-AI nos ajudou a arrecadar fundos para construir nossa nova sede. A plataforma fez toda a diferença.”</p>
+        <span>- ONG Futuro Brilhante</span>
+      </div>
+      <div class="depoimento">
+        <p>“Graças ao DOE-AI conseguimos apoiar mais de 200 crianças em situação de vulnerabilidade.”</p>
+        <span>- ONG Lar do Amanhã</span>
+      </div>
+      <div class="depoimento">
+        <p>“Como apoiador, encontrei projetos incríveis para contribuir. Fácil, rápido e confiável.”</p>
+        <span>- João, Doador</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================
+       RODAPÉ
+  =========================== -->
+  <footer>
+    <div class="footer-container">
+      <p>© 2025 DOE-AI - Todos os direitos reservados.</p>
+      <div class="footer-links">
+        <a href="termos.html">Termos de Uso</a> | 
+        <a href="privacidade.html">Política de Privacidade</a> | 
+        <a href="contato.html">Contato</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================
+       MODAL PROJETO
+  =========================== -->
+  <div id="projeto-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="modal-close">&times;</span>
+      <h2 id="modal-titulo">Título do Projeto</h2>
+      <img id="modal-imagem" src="" alt="">
+      <p id="modal-descricao">Descrição detalhada do projeto.</p>
+      <div class="progress-container">
+        <div class="progress-bar" id="modal-progress"></div>
+      </div>
+      <small id="modal-meta"></small>
+      <button class="btn-doar">Doar Agora</button>
+    </div>
+  </div>
+
+  <!-- ==========================
+       SCRIPTS
+  =========================== -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    /* HERO */
+    new Swiper('.hero', {
+      loop: true,
+      autoplay: { delay: 4000, disableOnInteraction: false },
+      pagination: { el: '.hero .swiper-pagination', clickable: true },
+      navigation: { nextEl: '.hero .swiper-button-next', prevEl: '.hero .swiper-button-prev' },
+    });
+
+    /* ONGS */
+    fetch("ongs.json")
+      .then(res => res.json())
+      .then(data => {
+        const ongList = document.getElementById("ong-list");
+        data.forEach(ong => {
+          const slide = document.createElement("div");
+          slide.className = "swiper-slide";
+          slide.innerHTML = `
+            <a href="ong.html?id=${ong.id}" style="text-decoration:none; color:inherit;">
+              <div class="ong-card">
+                <div class="ong-banner" style="background-image:url('${ong.banner}')"></div>
+                <div class="ong-info">
+                  <div class="ong-logo"><img src="${ong.logo}" alt="${ong.nome}"></div>
+                  <div class="ong-text">
+                    <h3>${ong.nome}</h3>
+                    <p>${ong.causa || ""}</p>
+                  </div>
+                </div>
+              </div>
+            </a>`;
+          ongList.appendChild(slide);
+        });
+        new Swiper(".ongsSwiper", {
+          slidesPerView: 3,
+          spaceBetween: 15,
+          pagination: { el: ".ongsSwiper .swiper-pagination", clickable: true },
+          navigation: {
+            nextEl: ".ongsSwiper .swiper-button-next",
+            prevEl: ".ongsSwiper .swiper-button-prev"
+          },
+          breakpoints: {
+            768: { slidesPerView: 2, spaceBetween: 10 },
+            1024: { slidesPerView: 3, spaceBetween: 15 }
+          }
+        });
+      });
+
+    /* PROJETOS */
+    fetch("projetos.json")
+      .then(res => res.json())
+      .then(data => {
+        const projetosList = document.getElementById("projetos-list");
+        data.forEach(proj => {
+          const porcentagem = (proj.arrecadado / proj.meta) * 100;
+          const slide = document.createElement("div");
+          slide.className = "swiper-slide";
+          slide.innerHTML = `
+            <div class="projeto-card" onclick='abrirModalProjeto(${JSON.stringify(proj)})'>
+              <div class="projeto-banner">
+                <img src="${proj.imagem}" alt="${proj.titulo}">
+              </div>
+              <div class="projeto-info">
+                <h3>${proj.titulo}</h3>
+                <p>${proj.ong}</p>
+                <div class="progress-container">
+                  <div class="progress-bar" style="width: ${porcentagem}%;"></div>
+                </div>
+                <small>R$${proj.arrecadado.toLocaleString()} de R$${proj.meta.toLocaleString()}</small>
+              </div>
+            </div>`;
+          projetosList.appendChild(slide);
+        });
+        new Swiper(".projetosSwiper", {
+          slidesPerView: 3,
+          spaceBetween: 15,
+          pagination: { el: ".projetosSwiper .swiper-pagination", clickable: true },
+          navigation: {
+            nextEl: ".projetosSwiper .swiper-button-next",
+            prevEl: ".projetosSwiper .swiper-button-prev"
+          },
+          breakpoints: {
+            768: { slidesPerView: 2, spaceBetween: 10 },
+            1024: { slidesPerView: 3, spaceBetween: 15 }
+          }
+        });
+      });
+
+    /* MODAL */
+    function abrirModalProjeto(projeto) {
+      document.getElementById("modal-titulo").textContent = projeto.titulo;
+      document.getElementById("modal-imagem").src = projeto.imagem;
+      document.getElementById("modal-descricao").textContent = projeto.descricao || "Sem descrição detalhada.";
+      const porcentagem = (projeto.arrecadado / projeto.meta) * 100;
+      document.getElementById("modal-progress").style.width = porcentagem + "%";
+      document.getElementById("modal-meta").textContent =
+        `R$${projeto.arrecadado.toLocaleString()} de R$${projeto.meta.toLocaleString()}`;
+      document.getElementById("projeto-modal").style.display = "flex";
+    }
+
+    document.getElementById("modal-close").onclick = () => {
+      document.getElementById("projeto-modal").style.display = "none";
+    };
+    window.onclick = (event) => {
+      if (event.target.id === "projeto-modal") {
+        document.getElementById("projeto-modal").style.display = "none";
+      }
+    };
+  </script>
+</body>
+</html>

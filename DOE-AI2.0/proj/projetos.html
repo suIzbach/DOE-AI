@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOE-AI - Lista de Projetos</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background-color: #f5f6fa; }
+
+    /* CABEÇALHO */
+    header {
+      background-color: #2c3e50;
+      color: white;
+      padding: 15px 30px;
+    }
+    .navbar { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; }
+    .logo a { text-decoration: none; color: white; }
+    .logo a:hover { color: #1abc9c; }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a { text-decoration: none; color: white; font-weight: 500; transition: color 0.3s; }
+    .nav-links a:hover { color: #1abc9c; }
+    .btn-login, .btn-signup {
+      padding: 8px 15px; border-radius: 5px; border: none;
+      cursor: pointer; font-weight: bold; transition: background 0.3s;
+    }
+    .btn-login { background: transparent; border: 2px solid white; color: white; }
+    .btn-login:hover { background: white; color: #2c3e50; }
+    .btn-signup { background: #1abc9c; border: 2px solid #1abc9c; color: white; }
+    .btn-signup:hover { background: #16a085; border-color: #16a085; }
+
+    /* PESQUISA */
+    .search-bar {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 30px auto;
+      max-width: 800px;
+      padding: 0 20px;
+    }
+    .search-bar input, .search-bar select {
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      flex: 1;
+    }
+    .search-bar select { max-width: 200px; }
+
+    /* LISTA DE PROJETOS */
+    section { padding: 20px 40px; }
+    h2 { font-size: 2rem; margin-bottom: 20px; color: #2c3e50; text-align: center; }
+
+    .projeto-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      justify-items: center;
+    }
+
+    .projeto-card {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      width: 100%;
+      max-width: 450px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .projeto-card:hover { transform: translateY(-5px); }
+
+    /* Imagem do projeto */
+    .projeto-banner {
+      width: 100%;
+      height: 120px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Info com logo da ONG + texto */
+    .projeto-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px;
+      background: #ecf0f1;
+    }
+    .ong-logo img {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .projeto-text h3 {
+      font-size: 1.1rem;
+      color: #2c3e50;
+      margin: 0 0 5px;
+    }
+    .projeto-text p {
+      font-size: 0.85rem;
+      color: #555;
+      margin: 0;
+    }
+    .projeto-text .categoria {
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: #16a085;
+    }
+
+    .progress-container {
+      background: #dfe6e9;
+      border-radius: 10px;
+      height: 8px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      background: #1abc9c;
+      height: 100%;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <nav class="navbar">
+      <div class="logo"><a href="menu.html">DOE-AI</a></div>
+      <div class="nav-links">
+        <a href="ongs.html">ONGs</a>
+        <a href="projetos.html">Projetos</a>
+        <a href="ajudar.html">Como Ajudar</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="contato.html">Contato</a>
+        <button class="btn-login">Login</button>
+        <button class="btn-signup">Cadastrar</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- FILTRO E PESQUISA -->
+  <div class="search-bar">
+    <input type="text" id="search" placeholder="Pesquisar Projetos...">
+    <select id="categoria">
+      <option value="">Todas as Categorias</option>
+      <option value="Animais">Animais</option>
+      <option value="Educação">Educação</option>
+      <option value="Saúde">Saúde</option>
+      <option value="Cultura">Cultura</option>
+      <option value="Meio Ambiente">Meio Ambiente</option>
+      <option value="Assistência Social">Assistência Social</option>
+      <option value="Trabalho e Renda">Trabalho e Renda</option>
+    </select>
+  </div>
+
+  <!-- LISTA DE PROJETOS -->
+  <section>
+    <h2>Conheça os Projetos</h2>
+    <div class="projeto-list" id="projeto-list">
+      <!-- Cards injetados pelo script -->
+    </div>
+  </section>
+
+  <script>
+    // Carregar ONGs para mapear os logos
+    let ongsMap = {};
+    fetch("ongs.json")
+      .then(res => res.json())
+      .then(ongs => {
+        ongs.forEach(o => ongsMap[o.id] = o.logo);
+      });
+
+    // Carregar projetos
+    fetch("projetos.json")
+      .then(res => res.json())
+      .then(projetos => {
+        const container = document.getElementById('projeto-list');
+        const search = document.getElementById('search');
+        const categoria = document.getElementById('categoria');
+
+        function renderList(filtroTexto = "", filtroCategoria = "") {
+          container.innerHTML = "";
+          const filtrados = projetos.filter(proj =>
+            proj.titulo.toLowerCase().includes(filtroTexto.toLowerCase()) &&
+            (filtroCategoria === "" || proj.categoria === filtroCategoria)
+          );
+          filtrados.forEach(proj => {
+            const porcentagem = (proj.arrecadado / proj.meta) * 100;
+            const card = document.createElement("div");
+            card.className = "projeto-card";
+            card.onclick = () => window.location.href = `projeto.html?id=${proj.id}`;
+            card.innerHTML = `
+              <div class="projeto-banner" style="background-image:url('${proj.imagem}')"></div>
+              <div class="projeto-info">
+                <div class="ong-logo">
+                  <img src="${ongsMap[proj.ongId] || 'https://via.placeholder.com/50'}" alt="ONG">
+                </div>
+                <div class="projeto-text">
+                  <h3>${proj.titulo}</h3>
+                  <p class="categoria">${proj.categoria}</p>
+                  <div class="progress-container">
+                    <div class="progress-bar" style="width:${porcentagem}%;"></div>
+                  </div>
+                </div>
+              </div>
+            `;
+            container.appendChild(card);
+          });
+        }
+
+        renderList();
+
+        search.addEventListener("input", () => {
+          renderList(search.value, categoria.value);
+        });
+        categoria.addEventListener("change", () => {
+          renderList(search.value, categoria.value);
+        });
+      });
+  </script>
+
+</body>
+</html>

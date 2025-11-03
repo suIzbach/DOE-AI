@@ -1,0 +1,46 @@
+<!-- Modal de Projetos com a função de Doação -->
+<div id="projeto-modal" class="modal">
+  <div class="modal-content">
+    <span class="close" id="modal-close">&times;</span>
+    <h2 id="modal-titulo">Título do Projeto</h2>
+    <img id="modal-imagem" src="" alt="Imagem do projeto">
+    <p id="modal-descricao">Descrição do projeto.</p>
+    <div class="progress-container">
+      <div class="progress-bar" id="modal-progress"></div>
+    </div>
+    <small id="modal-meta"></small>
+    <!-- Alterando o botão para redirecionar para a página de doação -->
+    <a href="" id="btn-doar-link">
+      <button class="btn-doar">Doar Agora</button>
+    </a>
+  </div>
+</div>
+
+<script>
+  // Função para abrir o Modal de Projeto
+  function abrirModalProjeto(projeto) {
+    document.getElementById("modal-titulo").textContent = projeto.titulo;
+    document.getElementById("modal-imagem").src = projeto.imagem;
+    document.getElementById("modal-descricao").textContent = projeto.descricao || "Sem descrição detalhada.";
+    const porcentagem = (projeto.arrecadado / projeto.meta) * 100;
+    document.getElementById("modal-progress").style.width = porcentagem + "%";
+    document.getElementById("modal-meta").textContent = `R$${projeto.arrecadado.toLocaleString()} de R$${projeto.meta.toLocaleString()}`;
+    
+    // Atualizando o link do botão para redirecionar para a página de doação com o ID do projeto
+    const doacaoLink = document.getElementById("btn-doar-link");
+    doacaoLink.href = `doacao.html?id=${projeto.id}`; // Passando o ID do projeto na URL
+
+    document.getElementById("projeto-modal").style.display = "flex";
+  }
+
+  // Fechar o Modal de Projeto
+  document.getElementById("modal-close").onclick = () => {
+    document.getElementById("projeto-modal").style.display = "none";
+  };
+
+  window.onclick = (event) => {
+    if (event.target.id === "projeto-modal") {
+      document.getElementById("projeto-modal").style.display = "none";
+    }
+  };
+</script>

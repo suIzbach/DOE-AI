@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOE-AI - Como Ajudar</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background-color: #f5f6fa; }
+
+    /* HEADER */
+    header {
+      background-color: #2c3e50;
+      color: white;
+      padding: 15px 30px;
+    }
+    .navbar { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; }
+    .logo a { text-decoration: none; color: white; }
+    .logo a:hover { color: #1abc9c; }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a {
+      text-decoration: none; color: white; font-weight: 500; transition: color 0.3s;
+    }
+    .nav-links a:hover { color: #1abc9c; }
+    .btn-login, .btn-signup {
+      padding: 8px 15px; border-radius: 5px; border: none;
+      cursor: pointer; font-weight: bold; transition: background 0.3s;
+    }
+    .btn-login { background: transparent; border: 2px solid white; color: white; }
+    .btn-login:hover { background: white; color: #2c3e50; }
+    .btn-signup { background: #1abc9c; border: 2px solid #1abc9c; color: white; }
+    .btn-signup:hover { background: #16a085; border-color: #16a085; }
+
+    /* HERO */
+    .hero {
+      background: url('https://source.unsplash.com/1600x500/?donation,charity') center/cover no-repeat;
+      height: 250px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; text-align: center; position: relative;
+    }
+    .hero::after {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+    }
+    .hero-content h1 { font-size: 2.2rem; margin-bottom: 10px; }
+    .hero-content p { font-size: 1.1rem; }
+
+    /* SECTION */
+    section {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+    section h2 {
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      color: #2c3e50;
+    }
+    section p {
+      margin-bottom: 40px;
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* GRID CARDS */
+    .ajudar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .ajudar-card {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .ajudar-card:hover { transform: translateY(-5px); }
+    .ajudar-card h3 {
+      margin-bottom: 15px;
+      color: #1abc9c;
+      font-size: 1.3rem;
+    }
+    .ajudar-card p {
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.4;
+    }
+    .ajudar-card button {
+      background: #1abc9c;
+      border: none;
+      padding: 10px 20px;
+      color: white;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .ajudar-card button:hover { background: #16a085; }
+
+    /* FOOTER */
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+    footer a {
+      color: #1abc9c;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <nav class="navbar">
+      <div class="logo"><a href="menu.html">DOE-AI</a></div>
+      <div class="nav-links">
+        <a href="ongs.html">ONGs</a>
+        <a href="projetos.html">Projetos</a>
+        <a href="ajudar.html">Como Ajudar</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="contato.html">Contato</a>
+        <button class="btn-login">Login</button>
+        <button class="btn-signup">Cadastrar</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Como Ajudar</h1>
+      <p>Apoie ONGs ou projetos específicos e faça parte da mudança.</p>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section>
+    <h2>Nosso Diferencial</h2>
+    <p>No DOE-AI você escolhe como quer ajudar: pode apoiar diretamente uma ONG e contribuir para todas as suas ações, ou escolher um projeto específico e acompanhar de perto como sua doação será utilizada.</p>
+
+    <div class="ajudar-grid">
+      <div class="ajudar-card">
+        <h3>Doar para ONGs</h3>
+        <p>Apoie uma organização e ajude a manter suas atividades e estrutura em funcionamento.</p>
+        <button onclick="window.location.href='ongs.html'">Explorar ONGs</button>
+      </div>
+      <div class="ajudar-card">
+        <h3>Doar para Projetos</h3>
+        <p>Nosso diferencial: escolha um projeto específico e saiba exatamente onde sua doação será aplicada.</p>
+        <button onclick="window.location.href='projetos.html'">Explorar Projetos</button>
+      </div>
+      <div class="ajudar-card">
+        <h3>Cadastrar ONG</h3>
+        <p>Cadastre sua organização na plataforma e receba apoio para suas causas e projetos.</p>
+        <button>Cadastrar ONG</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 DOE-AI - Todos os direitos reservados.</p>
+    <div>
+      <a href="termos.html">Termos de Uso</a> | 
+      <a href="privacidade.html">Política de Privacidade</a> | 
+      <a href="contato.html">Contato</a>
+    </div>
+  </footer>
+</body>
+</html>

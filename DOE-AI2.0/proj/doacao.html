@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOE-AI - Doação</title>
+
+  <style>
+    /* Estilos semelhantes aos anteriores */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background-color: #f5f6fa; }
+
+    .modal {
+      display: flex;
+      position: fixed;
+      z-index: 9999;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 600px;
+      width: 90%;
+      position: relative;
+    }
+
+    .modal-content h2 { margin-bottom: 10px; color: #2c3e50; }
+    .modal-content img {
+      width: 100%; max-height: 250px; object-fit: cover; margin-bottom: 15px;
+    }
+    .modal-content p { margin-bottom: 15px; color: #555; font-size: 1rem; line-height: 1.5; }
+    .modal-content small { display: block; margin-bottom: 10px; color: #888; }
+    .close {
+      position: absolute;
+      top: 10px; right: 15px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .btn-doar {
+      background: #1abc9c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      display: block;
+      margin: 15px auto 0;
+    }
+    .btn-doar:hover { background: #16a085; }
+  </style>
+</head>
+<body>
+
+  <div class="modal-content">
+    <span class="close" id="modal-close">&times;</span>
+    <h2 id="modal-titulo">Projeto de Doação</h2>
+    <img id="modal-imagem" src="" alt="Imagem do projeto">
+    <p id="modal-descricao">Descrição do projeto.</p>
+    <small id="modal-meta">Meta: R$0 de R$0</small>
+
+    <!-- Atalhos de valores -->
+    <div class="valor-btns">
+      <button class="btn-selecionar" id="valor-10">R$ 10</button>
+      <button class="btn-selecionar" id="valor-20">R$ 20</button>
+      <button class="btn-selecionar" id="valor-50">R$ 50</button>
+      <button class="btn-selecionar" id="valor-100">R$ 100</button>
+    </div>
+
+    <!-- Campo de valor personalizado -->
+    <input type="number" id="valor-personalizado" placeholder="Valor personalizado" style="width: 100%; padding: 10px; border-radius: 5px; margin-bottom: 15px;"/>
+
+    <h3>Escolha o método de pagamento</h3>
+    <select id="metodo-pagamento" style="width: 100%; padding: 10px; border-radius: 5px; margin-bottom: 15px;">
+      <option value="pix">PIX</option>
+      <option value="boleto">Boleto Bancário</option>
+      <option value="cartao">Cartão de Crédito</option>
+    </select>
+
+    <button class="btn-doar" id="btn-doar">Doar Agora</button>
+  </div>
+
+  <script>
+    // Função para obter o ID do projeto da URL
+    function getQueryParam(param) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(param);
+    }
+
+    const projetoId = getQueryParam('id');
+
+    // Buscar o projeto no JSON e exibir na página de doação
+    fetch('projetos.json')
+      .then(res => res.json())
+      .then(projetos => {
+        const projeto = projetos.find(p => p.id == projetoId);
+        if (projeto) {
+          document.getElementById('modal-titulo').textContent = projeto.titulo;
+          document.getElementById('modal-imagem').src = projeto.imagem;
+          document.getElementById('modal-descricao').textContent = projeto.descricao || 'Sem descrição detalhada.';
+          document.getElementById('modal-meta').textContent = `Meta: R$${projeto.arrecadado.toLocaleString()} de R$${projeto.meta.toLocaleString()}`;
+        }
+      });
+
+    // Função para processar a doação
+    document.getElementById('btn-doar').onclick = () => {
+      const valor = document.getElementById('valor-personalizado').value;
+      const metodo = document.getElementById('metodo-pagamento').value;
+      if (valor && metodo) {
+        alert(`Você doou R$${valor} via ${metodo}`);
+      } else {
+        alert('Por favor, selecione um valor e um método de pagamento.');
+      }
+    };
+  </script>
+
+</body>
+</html>
