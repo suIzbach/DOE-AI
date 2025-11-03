@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atualizar Dados - DOE-AI</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <header>
+        <h1>DOE-AI - Atualizar Dados</h1>
+        <nav>
+            <a href="../index.html">Voltar</a>
+        </nav>
+    </header>
+    <main>
+        <div class="form-container">
+            <form id="formPerfil">
+                <label for="titulo">Título do Projeto:</label><input type="text" id="titulo">
+                <label for="descricao">Descrição:</label><textarea id="descricao"></textarea>
+                <label for="orcamento">Orçamento:</label><input type="number" id="orcamento">
+                <button type="submit">Atualizar</button>
+                <p id="mensagem"></p>
+            </form>
+        </div>
+        <div class="info-container">
+            <h3>Dicas de Atualização</h3>
+            <ul>
+                <li>Preencha todos os campos para uma atualização completa.</li>
+                <li>Revise os dados antes de salvar.</li>
+            </ul>
+        </div>
+    </main>
+    <script src="scripts/perfil.js"></script>
+</body>
+</html>

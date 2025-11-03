@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notificar Doadores - DOE-AI</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <header>
+        <h1>DOE-AI - Notificar Doadores</h1>
+        <nav>
+            <a href="../index.html">Voltar</a>
+        </nav>
+    </header>
+    <main>
+        <div class="form-container">
+            <form id="formNotificar">
+                <label for="doadores">Selecionar Doadores (Mock):</label>
+                <select id="doadores" multiple>
+                    <option value="doador1">Doador 1</option>
+                    <option value="doador2">Doador 2</option>
+                </select>
+                <label for="tipo">Tipo de Notificação:</label>
+                <select id="tipo">
+                    <option value="">Selecione...</option>
+                    <option value="atualizacao">Atualização de Projeto</option>
+                    <option value="agradecimento">Agradecimento</option>
+                    <option value="convite">Convite para Novo Projeto</option>
+                </select>
+                <label for="conteudo">Conteúdo:</label><textarea id="conteudo" required></textarea>
+                <label for="anexo">Adicionar Imagem/Link (opcional):</label><input type="text" id="anexo">
+                <button type="submit">Enviar Notificação</button>
+                <p id="mensagem"></p>
+            </form>
+        </div>
+        <div class="info-container">
+            <h3>Dicas de Notificação</h3>
+            <ul>
+                <li>Selecione os doadores relevantes.</li>
+                <li>Mantenha a mensagem clara e informativa.</li>
+            </ul>
+        </div>
+    </main>
+    <script src="scripts/notificar.js"></script>
+</body>
+</html>

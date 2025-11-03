@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicar Postagem - DOE-AI</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <header>
+        <h1>DOE-AI - Publicar Postagem</h1>
+        <nav>
+            <a href="index.html">Voltar</a>
+        </nav>
+    </header>
+    <main>
+        <div class="form-container">
+            <form id="formPostagem">
+                <label for="conteudo">Conteúdo (Texto):</label><textarea id="conteudo" required></textarea>
+                <label for="midia">Adicionar Imagem ou Vídeo:</label><input type="file" id="midia" accept="image/*,video/*">
+                <div id="preview"></div>
+                <button type="submit">Publicar</button>
+                <p id="mensagem"></p>
+            </form>
+            <div class="feed" id="feed"></div>
+        </div>
+        <div class="info-container">
+            <h3>Dicas de Postagem</h3>
+            <ul>
+                <li>Use imagens ou vídeos para engajar doadores.</li>
+                <li>Mantenha o conteúdo claro e conciso.</li>
+            </ul>
+        </div>
+    </main>
+    <script src="scripts/postagem.js"></script>
+</body>
+</html>
